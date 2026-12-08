@@ -1,496 +1,56 @@
-/* ============================================
-   1. CORES — troque aqui pra mudar em todo o site
-   ============================================ */
-
-:root {
-  --preto: #0a0910;
-  --roxo: #9333ea;
-  --roxo-claro: #c084fc;
-  --cinza-claro: #f3f1fa;
-  --cinza: #a39cbd;
-  --card-fundo: #151320;
-}
-
-
-/* ============================================
-   2. RESET BÁSICO
-   ============================================ */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box; /* padding e borda entram no tamanho total do elemento */
-}
-
-body {
-  font-family: 'Poppins', Arial, Helvetica, sans-serif;
-  color: var(--cinza-claro);
-  line-height: 1.6;
-}
-
-
-/* ============================================
-   3. MENU (header)
-   ============================================ */
-
-header {
-  position: sticky; /* fica grudado no topo ao rolar a página */
-  top: 0;
-  background-color: var(--preto);
-  border-bottom: 1px solid #2a2540;
-  padding: 16px 24px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  z-index: 100;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between; /* logo de um lado, links do outro */
-  align-items: center;
-  flex-wrap: wrap;
-  max-width: 1000px;
-  margin: 0 auto; /* centraliza na página */
-  gap: 12px;
-}
-
-.logo {
-  font-weight: bold;
-  font-size: 1.1rem;
-}
-
-nav ul {
-  display: flex; /* links lado a lado, em vez de empilhados */
-  list-style: none;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  position: relative; /* âncora do sublinhado animado abaixo */
-  color: var(--cinza-claro);
-  text-decoration: none;
-}
-
-nav a:hover {
-  color: var(--roxo-claro);
-}
-
-/* sublinhado que "desenha" da esquerda pra direita no hover */
-nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0;
-  height: 2px;
-  background-color: var(--roxo-claro);
-  transition: width 0.25s ease;
-}
-
-nav a:hover::after {
-  width: 100%;
-}
-
-
-/* ============================================
-   4. SEÇÃO "INÍCIO" (hero)
-   ============================================ */
-
-.hero {
-  position: relative; /* âncora do brilho decorativo (::before) */
-  text-align: center;
-  padding: 100px 24px;
-}
-
-/* brilho roxo suave atrás do nome */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(147, 51, 234, 0.25), transparent 70%);
-  z-index: -1;
-}
-
-/* cada filho direto do hero aparece em cascata ao carregar */
-.hero > * {
-  animation: aparecer-subindo 0.8s ease both;
-}
-.hero .badge     { animation-delay: 0s; }
-.hero h1         { animation-delay: 0.15s; }
-.hero .subtitulo { animation-delay: 0.3s; }
-.hero p          { animation-delay: 0.45s; }
-.hero .botoes    { animation-delay: 0.6s; }
-
-.badge {
-  display: inline-block;
-  padding: 6px 14px;
-  border: 1px solid var(--roxo);
-  border-radius: 20px;
-  background: rgba(147, 51, 234, 0.08);
-  color: var(--roxo-claro);
-  font-size: 0.85rem;
-  margin-bottom: 20px;
-}
-
-@keyframes aparecer-subindo {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.hero h1 {
-  font-size: 3rem;
-  /* texto com degradê animado, em vez de cor sólida */
-  background: linear-gradient(90deg, var(--roxo-claro), #ffffff, var(--roxo-claro));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: aparecer-subindo 0.8s ease both, brilho-texto 4s linear infinite;
-}
-
-@keyframes brilho-texto {
-  to { background-position: 200% center; }
-}
-
-.hero .subtitulo {
-  font-size: 1.2rem;
-  color: var(--roxo);
-  margin-top: 8px;
-}
-
-.hero p {
-  max-width: 500px;
-  margin: 20px auto 0;
-  color: var(--cinza);
-}
-
-.botoes {
-  margin-top: 32px;
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.botao {
-  padding: 12px 24px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-  border: 2px solid var(--roxo);
-}
-
-.botao-cheio {
-  background-color: var(--roxo);
-  color: white;
-}
-
-.botao-cheio:hover {
-  background-color: var(--roxo-claro);
-  border-color: var(--roxo-claro);
-  box-shadow: 0 4px 16px rgba(147, 51, 234, 0.4);
-}
-
-.botao-vazio {
-  color: var(--roxo-claro);
-}
-
-.botao-vazio:hover {
-  background-color: var(--roxo);
-  color: white;
-  box-shadow: 0 4px 16px rgba(147, 51, 234, 0.4);
-}
-
-
-/* ============================================
-   5. SEÇÕES GERAIS (Sobre, Habilidades, Projetos, Cursos)
-   ============================================ */
-
-.secao {
-  padding: 64px 24px;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.secao h2 {
-  font-size: 2rem;
-  color: var(--roxo-claro);
-  margin-bottom: 24px;
-  border-bottom: 2px solid var(--roxo);
-  border-left: 4px solid var(--roxo);
-  padding-bottom: 8px;
-  padding-left: 14px;
-  display: inline-block; /* a linha de baixo acompanha só o tamanho do texto */
-}
-
-.secao p {
-  color: var(--cinza);
-  max-width: 700px;
-  margin-bottom: 12px;
-}
-
-.sobre-flex {
-  display: flex;
-  gap: 40px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-
-.sobre-texto p {
-  margin-bottom: 12px;
-}
-
-.foto-perfil {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%; /* deixa a foto redonda */
-  object-fit: cover;
-  border: 3px solid var(--roxo);
-  box-shadow: 0 0 0 6px rgba(147, 51, 234, 0.15); /* anel de brilho extra */
-  display: block;
-  flex-shrink: 0; /* a foto não encolhe pra abrir espaço pro texto */
-  transition: box-shadow 0.3s ease;
-}
-
-.foto-perfil:hover {
-  box-shadow: 0 0 0 10px rgba(147, 51, 234, 0.22);
-}
-
-
-/* ============================================
-   6. CARDS (Habilidades / Projetos / Cursos / Contato)
-   ============================================ */
-
-.cards {
-  display: flex;
-  flex-wrap: wrap; /* reorganiza sozinho em telas menores */
-  gap: 20px;
-  margin-top: 24px;
-}
-
-.card {
-  position: relative; /* âncora da barrinha decorativa do topo */
-  background-color: var(--card-fundo);
-  border: 1px solid #2a2540;
-  border-radius: 8px;
-  padding: 24px;
-  flex: 1 1 260px;
-  color: var(--cinza-claro);
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--roxo);
-  box-shadow: 0 8px 24px rgba(147, 51, 234, 0.25);
-}
-
-/* barrinha degradê que "cresce" no topo do card ao passar o mouse */
-.card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--roxo), var(--roxo-claro));
-  border-radius: 8px 8px 0 0;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-
-.card:hover::before {
-  transform: scaleX(1);
-}
-
-.card h3 {
-  color: var(--roxo-claro);
-  margin-bottom: 12px;
-}
-
-/* lista de habilidades vira "pílulas" lado a lado */
-.card ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.card li {
-  list-style: none;
-  background-color: rgba(147, 51, 234, 0.12);
-  border: 1px solid var(--roxo);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  color: var(--cinza-claro);
-}
-
-.card .tecnologias {
-  color: var(--roxo-claro);
-  font-size: 0.9rem;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: var(--cinza);
-}
-
-.link-projeto {
-  display: inline-block;
-  margin-top: 12px;
-  color: var(--roxo-claro);
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.link-projeto:hover {
-  color: var(--roxo);
-}
-
-/* Cursos: grade em vez de fileira flexível, pra igualar a altura de todos os cards de uma vez */
-.cards-cursos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-
-/* Cursos: borda lateral em vez de card fechado, pra diferenciar da seção de Projetos/Habilidades */
-.card-curso {
-  background-color: transparent;
-  border: none;
-  border-left: 3px solid var(--roxo);
-  border-radius: 0;
-  padding-left: 20px;
-}
-
-.card-curso::before {
-  display: none; /* tira a barrinha do topo, já que aqui o destaque é a borda lateral */
-}
-
-.card-curso:hover {
-  border-left-color: var(--roxo-claro);
-  transform: translateX(4px);
-  box-shadow: none;
-}
-
-
-/* ============================================
-   7. SEÇÃO DE CONTATO (fundo mais escuro)
-   ============================================ */
-
-.secao-escura {
-  background-color: #000000;
-  max-width: 100%;
-  padding-left: 24px;
-  padding-right: 24px;
-}
-
-.secao-escura > h2,
-.secao-escura > p,
-.secao-escura .cards {
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto; /* centraliza o conteúdo dentro do fundo preto largo */
-}
-
-/* seta que "escorrega" pra direita no hover dos cards de contato */
-#contato .card {
-  padding-right: 48px;
-}
-
-#contato .card::after {
-  content: "→";
-  position: absolute;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--roxo-claro);
-  font-size: 1.2rem;
-  transition: transform 0.25s ease;
-}
-
-#contato .card:hover::after {
-  transform: translate(6px, -50%);
-}
-
-
-/* ============================================
-   8. RODAPÉ
-   ============================================ */
-
-footer {
-  text-align: center;
-  padding: 24px;
-  color: var(--cinza);
-  font-size: 0.85rem;
-}
-
-
-/* ============================================
-   9. EFEITOS GERAIS DA PÁGINA
-   ============================================ */
-
-html {
-  scroll-behavior: smooth; /* rolagem suave ao clicar no menu */
-}
-
-::selection {
-  background: var(--roxo);
-  color: white;
-}
-
-body {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(147, 51, 234, 0.15), transparent 40%),
-    radial-gradient(circle at 85% 75%, rgba(192, 132, 252, 0.12), transparent 40%),
-    var(--preto);
-  background-attachment: fixed;
-}
-
-/* barra de rolagem roxa (só funciona em Chrome/Edge) */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--preto);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--roxo);
-  border-radius: 10px;
-}
-
-
-/* ============================================
-   10. RESPONSIVO — telas pequenas (celular)
-   ============================================ */
-
-@media (max-width: 600px) {
-  .hero h1 {
-    font-size: 2.2rem;
-  }
-
-  nav ul {
-    gap: 12px;
-  }
-
-  nav {
-    flex-direction: column;
-    /* ↑ Empilha a logo e a lista de links, em vez de lado a lado */
-  }
-
-  nav ul {
-    justify-content: center;
-    width: 100%;
-    /* ↑ Centraliza os links e usa a largura toda, ficando mais arrumado */
-  }
-
-  .sobre-flex {
-    justify-content: center;
-    text-align: center;
-  }
-}
+:root{--bg:#08040F;--surface:#0E0817;--ink:#EFE6FA;--muted:#9F8BB8;--line:#3A1A63;--accent:#9333EA;--on-accent:#fff;--lilac:#C084FC;--ev:#C084FC;--bill:#818CF8;--ok:#A78BFA;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 80% 55% at 50% 22%,rgba(110,35,190,.30),transparent 70%),radial-gradient(ellipse 60% 50% at 88% 62%,rgba(90,25,160,.24),transparent 70%),var(--bg);background-repeat:no-repeat;background-attachment:fixed;color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+h1,h2{font-family:Poppins,system-ui,sans-serif;margin:0}
+h1{font-size:1.5rem;text-transform:capitalize}
+h2{font-size:1.1rem;margin:18px 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:.92rem;padding:9px 2px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:var(--on-accent)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wd{font-size:.78rem;color:var(--muted);padding:4px 0}
+.day{aspect-ratio:1;border:0;background:none;color:var(--ink);font:inherit;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.day.out{color:var(--muted);opacity:.45}
+.day.today{box-shadow:inset 0 0 0 1.5px var(--lilac)}
+.day.sel{background:var(--accent);color:var(--on-accent)}
+.dots{display:flex;gap:3px;height:6px}
+.dots i{width:6px;height:6px;border-radius:50%;display:block}
+.day.sel .dots i{box-shadow:0 0 0 1.5px var(--on-accent)}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--ev));border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.item input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--ok);flex:none}
+.item .b{flex:1;min-width:0}
+.item .t{font-weight:600;overflow-wrap:anywhere}
+.item.done .t{text-decoration:line-through;color:var(--muted)}
+.item .n{color:var(--muted);font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .m{font-size:.82rem;color:var(--muted)}
+.item.click{cursor:pointer}
+.del,.link{border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer;padding:4px}
+.link{color:var(--lilac);font-weight:600}
+.empty{color:var(--muted);padding:6px 2px}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+.chk{display:flex;gap:8px;align-items:center;font-size:.92rem}
+.btn{border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;padding:12px;cursor:pointer}
+.sum{display:flex;gap:8px;margin-bottom:10px}
+.sum div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.sum small{display:block;color:var(--muted);font-size:.78rem}
+.sum b{font-size:1.05rem}
+.titleIn{font:700 1.3rem Poppins,system-ui,sans-serif}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{text-shadow:0 0 14px rgba(147,51,234,.55)}
+.tabs,.cal,.form,.sum div{border-color:#3A1A63;box-shadow:0 0 14px rgba(147,51,234,.18)}
+.item{border-top-color:#3A1A63;border-right-color:#3A1A63;border-bottom-color:#3A1A63;box-shadow:0 0 12px rgba(147,51,234,.15)}
+.tabs{border-radius:20px}.cal,.form{border-radius:22px}.item,.sum div{border-radius:16px}.tabs button{border-radius:16px}
+.day.today{box-shadow:inset 0 0 0 1.5px var(--lilac),0 0 10px rgba(192,132,252,.5)}
+.tabs button.on,.btn,.day.sel{box-shadow:0 0 14px rgba(147,51,234,.7)}
+h1{background:linear-gradient(90deg,#fff,#C58BFF);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+h2{color:var(--lilac)}
